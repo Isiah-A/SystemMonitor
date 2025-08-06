@@ -7,5 +7,6 @@ def collect_usage():
         "cpu": psutil.cpu_percent(interval=1),
         "memory": psutil.virtual_memory().percent,
         "disk": psutil.disk_usage('/').percent,
-        "network": psutil.net_io_counters().bytes_sent + psutil.net_io_counters().bytes_recv,
+        "network_sent": psutil.net_io_counters().bytes_sent,
+        "network_recv": psutil.net_io_counters().bytes_recv,
     }

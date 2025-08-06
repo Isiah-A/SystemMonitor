@@ -10,7 +10,8 @@ def create_db():
         cpu REAL,
         memory REAL,
         disk REAL,
-        network REAL
+        network_sent REAL,
+        network_recv REAL
         )''')
     conn.commit()
     conn.close()
@@ -19,6 +20,6 @@ def save_usage(usage):
     conn = sqlite3.connect(DB_FILE)
     cursor = conn.cursor()
     cursor.execute("INSERT INTO usage VALUES (?, ?, ?, ?, ?, ?)",
-        (usage["timestamp"], usage["cpu"], usage["memory"], usage["disk"], usage["network"]))
+        (usage["timestamp"], usage["cpu"], usage["memory"], usage["disk"], usage["network_sent"], usage["network_recv"]))
     conn.commit()
     conn.close()
